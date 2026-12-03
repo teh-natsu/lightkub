@@ -9,6 +9,7 @@ description = "LightKub develop settings: the non-destructive edit model, contro
 workspace = true
 
 [dependencies]
+craft-mime = { workspace = true }
 lightcraft-geom = { workspace = true }
 lightcraft-color = { workspace = true }
 serde = { workspace = true }

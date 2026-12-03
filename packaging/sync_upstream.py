@@ -53,6 +53,12 @@ PROTECTED = [
     "`lightcraft-`",
     '"lightcraft-"',
     '"lightcraft_"',
+    # craft-libs' DNG decoder knows files from older LightCraft by their bare "LightCraft" Software tag.
+    'build("LightCraft")',
+    'SOFTWARE, "LightCraft")',
+    'bare "LightCraft" Software',
+    # a package name in xtask's roots test, whose expected order is alphabetical
+    '"lightcraft-bin-only"',
 ]
 REPLACEMENTS = [
     (r"ai\.storyteller\.lightcraft", r"io\.github\.teh_natsu\.lightkub"),  # in regular expressions
