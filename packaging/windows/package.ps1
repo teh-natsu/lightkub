@@ -171,6 +171,8 @@ $Portable = Join-Path $TargetDir "windows-package\lightkub-$Version-windows-$Arc
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe') $Portable
+# The ZIP is portable by default; keep the marker out of the MSI staging directory.
+Set-Content -LiteralPath (Join-Path $Portable 'portable.txt') -Encoding Ascii -Value 'LightKub portable mode: settings are stored in LightKubData beside the executable when that folder is writable. Otherwise, they are stored in %APPDATA%\LightKub. LIGHTKUB_CONFIG_DIR takes precedence over both locations.'
 Copy-Item (Join-Path $Stage 'FONT-LICENCES.txt') $Portable
 foreach ($f in 'README.md', 'LICENSE', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE') {
   $p = Join-Path $Root $f
